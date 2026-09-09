@@ -5,6 +5,51 @@ buildSources:
     branch: main
     runtime: node
     buildCommand: npm install
+    envVars:
+    - key: KNOWN
+      value: GOOD_VALUE
+    - key: GENERATED
+      generateValue: true
+    - key: MANUALLY_ENTERED
+      sync: false
+    - key: DATABASE_URL
+      fromDatabase:
+        name: my-db
+        property: connectionString
+    - fromGroup: cool-group
+    - key: FROM_SERVICE_HOST
+      fromService:
+        - name: no-build-source
+          type: web
+          property: host
+    - key: FROM_SERVICE_ENV_VAR
+      fromService:
+        - name: no-build-source
+          type: web
+          envVarKey: FROM_SERVICE
+
+envVarGroups:
+- name: cool-group
+  envVars:
+  - key: GROUP_KNOWN
+    value: GROUP_GOOD_VALUE
+  - key: GROUP_GENERATED
+    generateValue: true
+  - key: GROUP_MANUALLY_ENTERED
+    sync: false
+  - key: GROUP_FROM_SERVICE_HOST
+    fromService:
+    - name: no-build-source
+      type: web
+      property: host
+  - key: GROUP_FROM_SERVICE_ENV_VAR
+    fromService:
+    - name: no-build-source
+      type: web
+      envVarKey: FROM_SERVICE
+
+databases:
+- name: my-db
 
 services:
 # Uses the shared build source.
@@ -30,3 +75,15 @@ services:
   #buildCommand: npm install
   buildSource: express-hello
   startCommand: node app.js
+
+- name: no-build-source
+  type: web
+  plan: free
+  runtime: node
+  repo: https://github.com/render-examples/express-hello-world
+  branch: main
+  buildCommand: npm install
+  startCommand: node app.js
+  envVars:
+  - key: FROM_SERVICE
+    value: VALUE_FROM_SERVICE
