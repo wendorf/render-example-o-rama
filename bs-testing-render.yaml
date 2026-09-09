@@ -19,14 +19,14 @@ buildSources:
     - fromGroup: cool-group
     - key: FROM_SERVICE_HOST
       fromService:
-        - name: no-build-source
-          type: web
-          property: host
+        name: no-build-source
+        type: web
+        property: host
     - key: FROM_SERVICE_ENV_VAR
       fromService:
-        - name: no-build-source
-          type: web
-          envVarKey: FROM_SERVICE
+        name: no-build-source
+        type: web
+        envVarKey: FROM_SERVICE
 
 envVarGroups:
 - name: cool-group
@@ -39,12 +39,12 @@ envVarGroups:
     sync: false
   - key: GROUP_FROM_SERVICE_HOST
     fromService:
-    - name: no-build-source
+      name: no-build-source
       type: web
       property: host
   - key: GROUP_FROM_SERVICE_ENV_VAR
     fromService:
-    - name: no-build-source
+      name: no-build-source
       type: web
       envVarKey: FROM_SERVICE
 
