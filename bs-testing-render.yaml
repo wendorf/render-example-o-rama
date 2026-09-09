@@ -37,16 +37,6 @@ envVarGroups:
     generateValue: true
   - key: GROUP_MANUALLY_ENTERED
     sync: false
-  - key: GROUP_FROM_SERVICE_HOST
-    fromService:
-      name: no-build-source
-      type: web
-      property: host
-  - key: GROUP_FROM_SERVICE_ENV_VAR
-    fromService:
-      name: no-build-source
-      type: web
-      envVarKey: FROM_SERVICE
 
 databases:
 - name: my-db
