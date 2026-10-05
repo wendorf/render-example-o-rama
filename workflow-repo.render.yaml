@@ -3,6 +3,6 @@ services:
     name: repo-swap
     region: oregon
     runtime: python
-    repo: https://github.com/render-examples/workflows-template-python
+    repo: https://github.com/render-examples/render-workflows-examples-python
     buildCommand: pip install -r requirements.txt
     startCommand: python main.py
