@@ -1,0 +1,8 @@
+# A Blueprint that names one free Postgres database and nothing else.
+# It is test data for the dev stack: a database with this name exists
+# already, and the test reads what a sync does with it.
+databases:
+- name: mcpbpdb-mcp-bp-a
+  plan: free
+  region: oregon
+  postgresMajorVersion: "16"
