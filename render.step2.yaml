@@ -1,0 +1,16 @@
+# Step 2 of 2: the same service, linked to a new env group.
+services:
+- type: web
+  name: envgroup-proof
+  runtime: node
+  plan: free
+  repo: https://github.com/render-examples/express-hello-world
+  buildCommand: yarn install
+  startCommand: node app.js
+  envVars:
+  - fromGroup: envgroup-proof-settings
+envVarGroups:
+- name: envgroup-proof-settings
+  envVars:
+  - key: GREETING
+    value: hello

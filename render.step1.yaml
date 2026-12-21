@@ -1,0 +1,9 @@
+# Step 1 of 2: one free web service with no env group.
+services:
+- type: web
+  name: envgroup-proof
+  runtime: node
+  plan: free
+  repo: https://github.com/render-examples/express-hello-world
+  buildCommand: yarn install
+  startCommand: node app.js
