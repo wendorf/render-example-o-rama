@@ -1,0 +1,6 @@
+# Step 3 of 3: the file no longer names the service. The env group stays.
+envVarGroups:
+- name: envgroup-proof-settings
+  envVars:
+  - key: GREETING
+    value: hello
